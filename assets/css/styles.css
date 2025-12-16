@@ -1,0 +1,107 @@
+:root {
+  --bc-cream: #f6f0e6;
+  --bc-brown: #4b2e2b;
+  --bc-brown-2: #6b3f3a;
+  --bc-ink: #1f1f1f;
+}
+
+body {
+  font-family: "Lora", serif;
+  color: var(--bc-ink);
+
+  /* ✅ Computer-themed background (used on ALL pages) */
+  background:
+    linear-gradient(rgba(0,0,0,.60), rgba(0,0,0,.60)),
+    url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=80");
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+h1, h2, h3, .site-heading, .navbar-brand {
+  font-family: "Raleway", sans-serif;
+  letter-spacing: .04em;
+}
+
+.site-heading {
+  padding: 3.5rem 0 1.25rem;
+  text-align: center;
+  color: #fff;
+}
+
+.site-heading .site-heading-upper {
+  display: block;
+  font-size: 1rem;
+  text-transform: uppercase;
+  opacity: .9;
+}
+
+.site-heading .site-heading-lower {
+  display: block;
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.navbar {
+  background: rgba(75, 46, 43, 0.92);
+  backdrop-filter: blur(6px);
+}
+
+.navbar .nav-link {
+  color: rgba(255,255,255,.85) !important;
+  font-family: "Raleway", sans-serif;
+  text-transform: uppercase;
+  font-size: .9rem;
+  letter-spacing: .06em;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: #fff !important;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.section-card {
+  background: rgba(246, 240, 230, 0.94);
+  border-radius: 0.75rem;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,.18);
+}
+
+.section-title {
+  color: var(--bc-brown);
+  font-weight: 700;
+}
+
+.badge-skill {
+  background: var(--bc-brown);
+  color: #fff;
+  margin: 0 .35rem .35rem 0;
+  font-family: "Raleway", sans-serif;
+}
+
+.footer {
+  color: rgba(255,255,255,.85);
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.footer a { color: #fff; }
+.footer a:hover { color: #fff; opacity: .85; }
+
+.btn-bc {
+  background: var(--bc-brown);
+  border-color: var(--bc-brown);
+  color: #fff;
+  font-family: "Raleway", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.btn-bc:hover {
+  background: var(--bc-brown-2);
+  border-color: var(--bc-brown-2);
+  color: #fff;
+}

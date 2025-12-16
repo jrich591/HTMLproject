@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scratch Page | Jasper Richardson</title>
+
+  <!-- From-scratch stylesheet (rubric requirement) -->
+  <link rel="stylesheet" href="scratch.css" />
+</head>
+
+<body>
+  <div class="wrapper">
+    <!-- DIV #1: Header block -->
+    <div class="header">
+      <div class="badge">From-Scratch Page</div>
+      <h1>Home Lab & PC Building</h1>
+      <p>
+        Built from a blank HTML file. This page demonstrates HTML + CSS fundamentals: nested lists,
+        media embeds, an on-page anchor, a custom background, and a live Tableau visualization.
+      </p>
+    </div>
+
+    <!-- DIV #2: Grid layout -->
+    <div class="grid">
+
+      <!-- Main content card -->
+      <div class="card">
+        <h2>1) Nested list requirement</h2>
+
+        <div class="note">
+          Jump to: <a href="#tableau">Tableau</a> •
+          <a href="app.html">Mini web app</a> •
+          <a href="../index.html">Back to professional site</a>
+        </div>
+
+        <!-- Ordered list with unordered list inside (rubric) -->
+        <ol>
+          <li>My weekend PC / home lab routine
+            <ul>
+              <li>Check temps, dust filters, and fan curves</li>
+              <li>Apply patches and validate backups</li>
+              <li>Test a small change (one variable at a time)</li>
+              <li>Replace parts that have died due to age</li>
+            </ul>
+          </li>
+          <br>
+          <li>What I focus on
+            <ul>
+              <li>Reliability first (uptime, backups, stability)</li>
+              <li>Clean builds (airflow + cable routing)</li>
+              <li>Documenting changes (before/after notes)</li>
+            </ul>
+          </li>
+        </ol>
+
+        <h2>2) Custom images requirement (side-by-side)</h2>
+        <p class="caption">
+          These are not from a Bootstrap theme.
+        </p>
+
+        <!-- NEW: Side-by-side images -->
+        <div class="image-row">
+          <div class="image-container">
+            <img src="img/computer-build.jpg" alt="Finished custom PC build">
+            <div class="caption"><strong>Finished build:</strong> clean layout and cable management.</div>
+          </div>
+
+          <div class="image-container">
+            <img src="img/assembling-pc.jpg" alt="Someone assembling a computer">
+            <div class="caption"><strong>Building process:</strong> installing components and assembling hardware.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar content card -->
+      <div class="card">
+        <h2>3) YouTube embed requirement</h2>
+        <p>Embedded YouTube video (PC build guide):</p>
+
+        <div class="video-wrap">
+        <iframe
+            src="https://www.youtube.com/embed/Mho0M1Ns0Rw"
+            title="YouTube video"
+            allowfullscreen>
+        </iframe>
+        </div>
+
+        <p class="caption">
+        ⚠️ This video does not allow embedding.
+        <a href="https://www.youtube.com/watch?v=Mho0M1Ns0Rw" target="_blank" rel="noopener">
+            Watch directly on YouTube
+        </a>
+        </p>
+
+
+        <h2 style="margin-top:18px;">4) Navigation</h2>
+        <ul>
+          <li><a href="../index.html">Back to professional pages</a></li>
+          <li><a href="app.html">Mini web app (single page)</a></li>
+          <li><a href="#tableau">Jump to Tableau section (anchor)</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- DIV #3: Tableau section with on-page anchor -->
+    <div id="tableau" class="card" style="margin-top:18px;">
+      <h2>5) Live Tableau embed requirement</h2>
+      <p class="caption">
+        Live, interactive Tableau Public visualization embedded below (not a screenshot).
+      </p>
+
+      <div class="tableau-wrap">
+        <iframe
+          src="https://public.tableau.com/views/DigitalOutcomes/GCloudDashboard?:showVizHome=no&:embed=y"
+          title="Tableau - Digital Outcomes / IT"
+          loading="lazy"
+          style="width:100%; height:720px; border:0;"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <div class="note" style="margin-top:12px;">
+        If this doesn’t load on a campus network, try a different browser or disable ad blockers for Tableau Public.
+      </div>
+
+      <p style="margin-top:12px;">
+        <a href="../index.html">← Back to professional site</a>
+      </p>
+    </div>
+
+    <div class="footer">
+      © <span id="y"></span> Jasper Richardson
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

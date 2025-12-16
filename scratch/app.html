@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mini App | Jasper Richardson</title>
+  <style>
+    :root{
+      --ink:#111827;
+      --paper: rgba(255,255,255,.92);
+      --accent:#4b2e2b;
+      --accent2:#6b3f3a;
+      --soft:#f7f1e7;
+      --good:#16a34a;
+      --maybe:#eab308;
+      --bad:#6b7280;
+      --key:#e5e7eb;
+    }
+
+    body{
+      margin:0;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(rgba(0,0,0,.62), rgba(0,0,0,.62)),
+        url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=80");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    a{ color:#0b4a8b; }
+    a:hover{ color:#08345f; }
+
+    .wrap{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 22px;
+    }
+
+    .header{
+      color:#fff;
+      background: rgba(0,0,0,.22);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 16px;
+      padding: 18px 18px;
+      display:flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .title h1{
+      margin:0 0 4px 0;
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: .5px;
+      font-size: 1.7rem;
+    }
+    .title p{ margin:0; opacity:.92; }
+
+    .pill{
+      display:inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.16);
+      color:#fff;
+      font-size: 12px;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      margin-right: 6px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .card{
+      background: var(--paper);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 12px 28px rgba(0,0,0,.18);
+      border-left: 6px solid var(--accent);
+    }
+
+    .card h2{
+      margin: 0 0 10px 0;
+      color: var(--accent);
+      letter-spacing: .2px;
+      font-size: 1.2rem;
+    }
+
+    .note{
+      background: var(--soft);
+      border: 1px solid rgba(0,0,0,.10);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+
+    .row{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    button{
+      border:0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor:pointer;
+      font-weight: 700;
+      letter-spacing: .2px;
+    }
+    .btn{
+      background: var(--accent);
+      color:#fff;
+    }
+    .btn:hover{ background: var(--accent2); }
+    .btn-ghost{
+      background: transparent;
+      color: var(--accent);
+      border: 2px solid var(--accent);
+    }
+    .btn-ghost:hover{
+      background: rgba(75,46,43,.08);
+    }
+
+    /* ===== Wordle UI ===== */
+    .wordle-top{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .board{
+      margin-top: 12px;
+      display:grid;
+      gap: 8px;
+    }
+    .board-row{
+      display:grid;
+      grid-template-columns: repeat(5, 54px);
+      gap: 8px;
+      justify-content: start;
+    }
+    .tile{
+      width: 54px; height: 54px;
+      border-radius: 10px;
+      border: 2px solid rgba(0,0,0,.15);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight: 800;
+      font-size: 1.25rem;
+      background: rgba(255,255,255,.85);
+      user-select:none;
+    }
+
+    .tile.good{ background: rgba(22,163,74,.20); border-color: rgba(22,163,74,.55); }
+    .tile.maybe{ background: rgba(234,179,8,.20); border-color: rgba(234,179,8,.55); }
+    .tile.bad{ background: rgba(107,114,128,.18); border-color: rgba(107,114,128,.45); }
+
+    .keyboard{
+      margin-top: 14px;
+      display:grid;
+      gap: 8px;
+      max-width: 560px;
+    }
+    .kb-row{
+      display:flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .key{
+      background: var(--key);
+      border: 1px solid rgba(0,0,0,.10);
+      border-radius: 10px;
+      padding: 10px 10px;
+      min-width: 38px;
+      text-align:center;
+      font-weight: 800;
+      cursor:pointer;
+      user-select:none;
+    }
+    .key:hover{ filter: brightness(.97); }
+    .key.wide{ min-width: 86px; }
+
+    .key.good{ background: rgba(22,163,74,.25); border-color: rgba(22,163,74,.45); }
+    .key.maybe{ background: rgba(234,179,8,.25); border-color: rgba(234,179,8,.45); }
+    .key.bad{ background: rgba(107,114,128,.20); border-color: rgba(107,114,128,.35); }
+
+    .status{
+      margin-top: 10px;
+      font-weight: 700;
+    }
+
+    .small{
+      font-size: 13px;
+      opacity: .9;
+    }
+
+    /* ===== Riddle/Joke panel ===== */
+    .prompt{
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .answer{
+      display:none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(11,74,139,.10);
+      border: 1px solid rgba(11,74,139,.20);
+    }
+
+    @media (max-width: 900px){
+      .grid{ grid-template-columns: 1fr; }
+      .board-row{ justify-content: center; }
+      .tile{ width: 50px; height: 50px; }
+    }
+
+    .footer{
+      margin-top: 16px;
+      color: rgba(255,255,255,.85);
+      text-align:center;
+      padding: 10px 0 20px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="title">
+        <h1>Mini App: Wordle + Riddles + Jokes</h1>
+        <p>Single-page app built with AI assistance, then customized for style + interaction.</p>
+      </div>
+      <div>
+        <span class="pill">Wordle-style</span>
+        <span class="pill">Riddles</span>
+        <span class="pill">Jokes</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- WORDLE CARD -->
+      <div class="card">
+        <div class="wordle-top">
+          <h2 style="margin:0;">Wordle-style game</h2>
+          <div class="row">
+            <button class="btn" id="newWordBtn">New Word</button>
+            <button class="btn-ghost" id="hintBtn">Hint</button>
+          </div>
+        </div>
+
+        <div class="note small">
+          Guess the <strong>5-letter</strong> word in <strong>6 tries</strong>.
+          Colors: <span style="color:var(--good);font-weight:800;">green</span> = right spot,
+          <span style="color:var(--maybe);font-weight:800;">yellow</span> = wrong spot,
+          <span style="color:var(--bad);font-weight:800;">gray</span> = not in word.
+          Use your keyboard or click the on-screen keys.
+        </div>
+
+        <div class="board" id="board"></div>
+
+        <div class="keyboard" id="keyboard">
+          <div class="kb-row" data-row="1"></div>
+          <div class="kb-row" data-row="2"></div>
+          <div class="kb-row" data-row="3"></div>
+        </div>
+
+        <div class="status" id="status"></div>
+        <div class="small" id="substatus"></div>
+      </div>
+
+      <!-- RIDDLE/JOKE CARD -->
+      <div class="card">
+        <h2>Riddle + Joke Generator</h2>
+        <div class="prompt" id="prompt">Click “New Riddle” or “New Joke”.</div>
+
+        <div class="answer" id="answerBox">
+          <strong>Answer:</strong> <span id="answer"></span>
+        </div>
+
+        <div class="row" style="margin-top:10px;">
+          <button class="btn" id="newRiddleBtn">New Riddle</button>
+          <button class="btn" id="newJokeBtn">New Joke</button>
+          <button class="btn-ghost" id="revealBtn">Reveal Answer</button>
+        </div>
+
+        <div class="note small">
+          This section is intentionally simple but interactive—new prompt generation + answer reveal.
+        </div>
+
+        <div class="note">
+          <div class="row">
+            <a href="scratch.html">← Back to scratch page</a>
+            <span style="opacity:.6;">•</span>
+            <a href="../index.html">Professional site</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      © <span id="y"></span> Jasper Richardson
+    </div>
+  </div>
+
+  <script>
+    // ===== Utilities =====
+    const $ = (id) => document.getElementById(id);
+    const year = new Date().getFullYear();
+    $("y").textContent = year;
+
+    function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+
+    // ===== Riddle/Joke Generator =====
+    const riddles = [
+      { q: "I speak without a mouth and hear without ears. I have no body, but I come alive with wind. What am I?", a: "An echo." },
+      { q: "What can you break, even if you never pick it up or touch it?", a: "A promise." },
+      { q: "The more of me you take, the more you leave behind. What am I?", a: "Footsteps." },
+      { q: "What has many keys but can’t open a single lock?", a: "A keyboard." },
+      { q: "What runs around a house but never moves?", a: "A fence." }
+    ];
+
+    const jokes = [
+      { q: "Why did the developer go broke?", a: "Because they used up all their cache." },
+      { q: "Why do databases hate drama?", a: "Because they can’t handle too many relationships." },
+      { q: "Why was the spreadsheet so confident?", a: "It had a lot of great references." },
+      { q: "Why did IT get called to the bakery?", a: "Because the network kept loafing." },
+      { q: "Why did the server break up with the client?", a: "Too many requests." }
+    ];
+
+    const promptEl = $("prompt");
+    const answerEl = $("answer");
+    const answerBox = $("answerBox");
+
+    function showQA(item){
+      promptEl.textContent = item.q;
+      answerEl.textContent = item.a;
+      answerBox.style.display = "none";
+    }
+
+    $("newRiddleBtn").addEventListener("click", () => showQA(pick(riddles)));
+    $("newJokeBtn").addEventListener("click", () => showQA(pick(jokes)));
+    $("revealBtn").addEventListener("click", () => {
+      answerBox.style.display = (answerBox.style.display === "none") ? "block" : "none";
+    });
+
+    // Start with a riddle so it doesn't feel empty
+    showQA(pick(riddles));
+
+    // ===== Wordle-style Game =====
+    // Small curated word list (5-letter). You can add more easily.
+    const WORDS = [
+      "CACHE","LINUX","VLANs".toUpperCase().replace(/[^A-Z]/g,"").slice(0,5), // safety: remove non letters
+      "ROUTE","CLOUD","PATCH","LOGIN","SHELL","STACK","TOKEN","QUERY","DRIVE","NASER".slice(0,5)
+    ].filter(w => w.length === 5 && /^[A-Z]{5}$/.test(w));
+
+    // Add more IT-flavored words (must be 5 letters)
+    const MORE = ["ADMIN","SWITCH","PROXY","RAMPS","BYTES","SLAKE"].map(w => w.slice(0,5)).filter(w => /^[A-Z]{5}$/.test(w));
+    MORE.forEach(w => { if(!WORDS.includes(w)) WORDS.push(w); });
+
+    let answer = "";
+    let guesses = Array.from({length:6}, () => Array(5).fill(""));
+    let row = 0;
+    let col = 0;
+    let gameOver = false;
+    let hintUsed = false;
+
+    const boardEl = $("board");
+    const statusEl = $("status");
+    const substatusEl = $("substatus");
+
+    function normalizeKey(k){
+      if(!k) return "";
+      return k.toUpperCase();
+    }
+
+    function setStatus(main, sub=""){
+      statusEl.textContent = main;
+      substatusEl.textContent = sub;
+    }
+
+    function buildBoard(){
+      boardEl.innerHTML = "";
+      for(let r=0; r<6; r++){
+        const rowEl = document.createElement("div");
+        rowEl.className = "board-row";
+        for(let c=0; c<5; c++){
+          const tile = document.createElement("div");
+          tile.className = "tile";
+          tile.id = `t-${r}-${c}`;
+          tile.textContent = guesses[r][c] || "";
+          rowEl.appendChild(tile);
+        }
+        boardEl.appendChild(rowEl);
+      }
+    }
+
+    // Keyboard layout
+    const KB1 = "QWERTYUIOP".split("");
+    const KB2 = "ASDFGHJKL".split("");
+    const KB3 = ["ENTER","Z","X","C","V","B","N","M","DEL"];
+
+    function buildKeyboard(){
+      const rows = keyboard.querySelectorAll(".kb-row");
+      rows[0].innerHTML = "";
+      rows[1].innerHTML = "";
+      rows[2].innerHTML = "";
+
+      function makeKey(label){
+        const k = document.createElement("div");
+        k.className = "key" + ((label==="ENTER"||label==="DEL") ? " wide" : "");
+        k.textContent = label;
+        k.dataset.key = label;
+        k.addEventListener("click", () => handleKey(label));
+        return k;
+      }
+
+      KB1.forEach(ch => rows[0].appendChild(makeKey(ch)));
+      KB2.forEach(ch => rows[1].appendChild(makeKey(ch)));
+      KB3.forEach(ch => rows[2].appendChild(makeKey(ch)));
+    }
+
+    // Track best-known key states
+    // good > maybe > bad
+    const keyState = {}; // {A:'good'|'maybe'|'bad'}
+
+    function updateKeyboardColors(){
+      Object.entries(keyState).forEach(([k, st]) => {
+        const el = document.querySelector(`.key[data-key="${k}"]`);
+        if(!el) return;
+        el.classList.remove("good","maybe","bad");
+        el.classList.add(st);
+      });
+    }
+
+    function setKeyState(letter, state){
+      const priority = { bad:1, maybe:2, good:3 };
+      const current = keyState[letter];
+      if(!current || priority[state] > priority[current]){
+        keyState[letter] = state;
+      }
+    }
+
+    function newGame(){
+      answer = pick(WORDS);
+      guesses = Array.from({length:6}, () => Array(5).fill(""));
+      row = 0; col = 0;
+      gameOver = false;
+      hintUsed = false;
+      for(const k in keyState) delete keyState[k];
+      buildBoard();
+      buildKeyboard();
+      updateKeyboardColors();
+      setStatus("Type a guess to begin.", "Tip: press Enter to submit.");
+    }
+
+    function render(){
+      for(let r=0;r<6;r++){
+        for(let c=0;c<5;c++){
+          const tile = $(`t-${r}-${c}`);
+          tile.textContent = guesses[r][c] || "";
+        }
+      }
+    }
+
+    function handleKey(k){
+      if(gameOver) return;
+
+      k = normalizeKey(k);
+
+      if(k === "DEL" || k === "BACKSPACE"){
+        if(col > 0){
+          col--;
+          guesses[row][col] = "";
+          render();
+        }
+        return;
+      }
+
+      if(k === "ENTER"){
+        submitGuess();
+        return;
+      }
+
+      if(/^[A-Z]$/.test(k)){
+        if(col < 5){
+          guesses[row][col] = k;
+          col++;
+          render();
+        }
+      }
+    }
+
+    function evaluateGuess(word){
+      // Wordle-like evaluation handling duplicates
+      const result = Array(5).fill("bad");
+      const ansArr = answer.split("");
+      const used = Array(5).fill(false);
+
+      // greens
+      for(let i=0;i<5;i++){
+        if(word[i] === ansArr[i]){
+          result[i] = "good";
+          used[i] = true;
+        }
+      }
+      // yellows
+      for(let i=0;i<5;i++){
+        if(result[i] === "good") continue;
+        const ch = word[i];
+        let found = -1;
+        for(let j=0;j<5;j++){
+          if(!used[j] && ansArr[j] === ch){
+            found = j; break;
+          }
+        }
+        if(found >= 0){
+          result[i] = "maybe";
+          used[found] = true;
+        }
+      }
+      return result;
+    }
+
+    function paintRow(r, evals){
+      for(let c=0;c<5;c++){
+        const tile = $(`t-${r}-${c}`);
+        tile.classList.remove("good","maybe","bad");
+        tile.classList.add(evals[c]);
+        // update keyboard
+        const letter = guesses[r][c];
+        setKeyState(letter, evals[c]);
+      }
+      updateKeyboardColors();
+    }
+
+    function submitGuess(){
+      const word = guesses[row].join("");
+      if(word.length < 5){
+        setStatus("Not enough letters.", "Enter a 5-letter word.");
+        return;
+      }
+
+      // basic validation: must be letters
+      if(!/^[A-Z]{5}$/.test(word)){
+        setStatus("Invalid guess.", "Only letters A–Z.");
+        return;
+      }
+
+      const evals = evaluateGuess(word);
+      paintRow(row, evals);
+
+      if(word === answer){
+        gameOver = true;
+        setStatus("You got it! ✅", `Answer: ${answer}`);
+        return;
+      }
+
+      row++;
+      col = 0;
+
+      if(row >= 6){
+        gameOver = true;
+        setStatus("Game over.", `The word was: ${answer}`);
+        return;
+      }
+
+      setStatus(`Try ${row+1} of 6.`, "Keep going!");
+    }
+
+    // Hint: reveals one correct-position letter (only once)
+    function giveHint(){
+      if(gameOver) return;
+      if(hintUsed){
+        setStatus("Hint already used.", "Try another guess.");
+        return;
+      }
+      hintUsed = true;
+
+      // choose a position not already correctly set in current row
+      const positions = [0,1,2,3,4].filter(i => guesses[row][i] !== answer[i]);
+      const pos = pick(positions.length ? positions : [0,1,2,3,4]);
+      guesses[row][pos] = answer[pos];
+      // move cursor forward if needed
+      col = Math.max(col, pos+1);
+      render();
+      setStatus("Hint applied.", `A correct letter was placed at position ${pos+1}.`);
+    }
+
+    // Events
+    document.addEventListener("keydown", (e) => {
+      if(e.key === "Backspace") handleKey("DEL");
+      else if(e.key === "Enter") handleKey("ENTER");
+      else handleKey(e.key);
+    });
+
+    $("newWordBtn").addEventListener("click", newGame);
+    $("hintBtn").addEventListener("click", giveHint);
+
+    // Start game
+    newGame();
+  </script>
+</body>
+</html>
